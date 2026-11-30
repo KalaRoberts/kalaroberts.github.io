@@ -994,29 +994,14 @@ footer {
       </div>
       <a class="project-card" href="https://powercapital.cloud" target="_blank" rel="noopener">
         <h3>Power Capital Website &amp; Deployment Architecture</h3>
-        <p>Designed, developed, and launched Powercapital.cloud. Managed end-to-end technical execution including domain procurement, DNS mapping to GitHub Pages, responsive UI, and integrated headless contact form processing.</p>
+        <p>Independently designed and built Powercapital.cloud on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated headless contact form processing.</p>
         <span class="project-link">View live site &rarr;</span>
       </a>
       <a class="project-card" href="https://kreationstudio.app/" target="_blank" rel="noopener">
         <h3>Kreation Studio &mdash; Comic Creator</h3>
-        <p>Designed, built, and launched a free, privacy-first, family-friendly web app that lets users create original comics in a safe environment with no ads, no paid add-ons, and no account.</p>
+        <p>Independently designed, built, and launched a free, privacy-first, family-friendly web app that lets users create original comics in a safe environment with no ads, no paid add-ons, and no account.</p>
         <span class="project-link">View live site &rarr;</span>
       </a>
-      <button type="button" class="project-card reel-card" onclick="openTelecomModal()">
-        <h3>Telecommunications Partner Spotlight: Prime Distribution</h3>
-        <p>See the announcement from a major broadband provider detailing our partnership, where I played a key role in bundling Prime for qualifying low-income internet subscribers.</p>
-        <span class="project-link">Read the announcement &rarr;</span>
-      </button>
-      <button type="button" class="project-card reel-card" onclick="openAwsModal()">
-        <h3>AWS Enterprise Partner Case Study: Sales Enablement</h3>
-        <p>Watch an AWS partner outline partnering with my team to reduce customer data entry from 300 fields down to 30, improve processing time by 40 minutes per customer, and accelerate environment provisioning from weeks to minutes.</p>
-        <span class="project-link">Watch the partner case study &rarr;</span>
-      </button>
-      <button type="button" class="project-card reel-card" onclick="openSellerModal()">
-        <h3>Seller Impact Spotlight: Warehouse Management SaaS</h3>
-        <p>A firsthand account from one of my merchant partners detailing how our cloud-native warehouse management Software as a Service (SaaS) drove 27% higher operating profit and increased capacity to fulfill orders by 2.5X.</p>
-        <span class="project-link">Watch the seller testimonial &rarr;</span>
-      </button>
     </section>
 
     <!-- Experience -->
@@ -1219,38 +1204,6 @@ footer {
     </video>
   </dialog>
 
-  <!-- Seller impact testimonial modal -->
-  <dialog id="sellerModal" class="reel-dialog info-dialog" aria-label="Seller impact testimonial">
-    <button class="reel-close" onclick="closeSellerModal()" aria-label="Close">&times;</button>
-    <a class="seller-thumb" href="https://www.youtube.com/watch?v=7GsIu0bZHL0" target="_blank" rel="noopener">
-      <img src="seller-testimonial-thumb.jpg" alt="Seller testimonial — watch on YouTube" />
-      <span class="reel-play" aria-hidden="true"></span>
-      <span class="seller-thumb-cta">Watch on YouTube &rarr;</span>
-    </a>
-    <p class="seller-caption">See how this seller used our software to turn their warehouse into a Prime fulfillment node — streamlining operations, cutting fulfillment friction, and scaling selection.</p>
-  </dialog>
-
-  <!-- AWS partner case study modal -->
-  <dialog id="awsModal" class="reel-dialog info-dialog" aria-label="AWS enterprise partner case study">
-    <button class="reel-close" onclick="closeAwsModal()" aria-label="Close">&times;</button>
-    <a class="seller-thumb" href="https://www.youtube.com/watch?v=Iz5m4vltCk0" target="_blank" rel="noopener">
-      <img src="aws-testimonial-thumb.jpg" alt="AWS partner case study — watch on YouTube" />
-      <span class="reel-play" aria-hidden="true"></span>
-      <span class="seller-thumb-cta">Watch on YouTube &rarr;</span>
-    </a>
-    <p class="seller-caption">Watch the Director of Mobile and Digital at Nationwide discuss how partnering with AWS transformed their business.</p>
-  </dialog>
-
-  <!-- Telecommunications partner announcement modal -->
-  <dialog id="telecomModal" class="reel-dialog info-dialog" aria-label="Telecommunications partner announcement">
-    <button class="reel-close" onclick="closeTelecomModal()" aria-label="Close">&times;</button>
-    <a class="seller-thumb" href="https://corporate.charter.com/spectrum-offers-amazon-prime-low-income-internet-customers" target="_blank" rel="noopener">
-      <img src="telecom-partner-thumb.jpg" alt="Telecommunications partner announcement — read the article" />
-      <span class="seller-thumb-cta">Read the announcement &rarr;</span>
-    </a>
-    <p class="seller-caption">Major US broadband provider offers Prime membership to qualifying low-income internet customers.</p>
-  </dialog>
-
   <!-- Art lightbox -->
   <div class="lightbox" id="artLightbox" role="dialog" aria-modal="true" aria-label="Artwork detail" onclick="if(event.target===this)closeArt()">
     <button class="lightbox-close" onclick="closeArt()" aria-label="Close">&times;</button>
@@ -1304,57 +1257,6 @@ footer {
         var v = document.getElementById("reelVideo");
         if (v) v.pause();
       });
-    })();
-
-    // Seller testimonial dialog
-    function openSellerModal() {
-      var d = document.getElementById("sellerModal");
-      if (typeof d.showModal === "function") { d.showModal(); }
-      else { d.setAttribute("open", ""); }
-    }
-    function closeSellerModal() {
-      var d = document.getElementById("sellerModal");
-      if (typeof d.close === "function") { d.close(); }
-      else { d.removeAttribute("open"); }
-    }
-    (function () {
-      var d = document.getElementById("sellerModal");
-      if (!d) return;
-      d.addEventListener("click", function (e) { if (e.target === d) closeSellerModal(); });
-    })();
-
-    // AWS partner case study dialog
-    function openAwsModal() {
-      var d = document.getElementById("awsModal");
-      if (typeof d.showModal === "function") { d.showModal(); }
-      else { d.setAttribute("open", ""); }
-    }
-    function closeAwsModal() {
-      var d = document.getElementById("awsModal");
-      if (typeof d.close === "function") { d.close(); }
-      else { d.removeAttribute("open"); }
-    }
-    (function () {
-      var d = document.getElementById("awsModal");
-      if (!d) return;
-      d.addEventListener("click", function (e) { if (e.target === d) closeAwsModal(); });
-    })();
-
-    // Telecommunications partner announcement dialog
-    function openTelecomModal() {
-      var d = document.getElementById("telecomModal");
-      if (typeof d.showModal === "function") { d.showModal(); }
-      else { d.setAttribute("open", ""); }
-    }
-    function closeTelecomModal() {
-      var d = document.getElementById("telecomModal");
-      if (typeof d.close === "function") { d.close(); }
-      else { d.removeAttribute("open"); }
-    }
-    (function () {
-      var d = document.getElementById("telecomModal");
-      if (!d) return;
-      d.addEventListener("click", function (e) { if (e.target === d) closeTelecomModal(); });
     })();
 
     // Mobile hamburger nav
