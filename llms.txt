@@ -6,14 +6,14 @@ This is the personal portfolio and professional site of Kala Roberts, a single-p
 
 ## About
 
-Over 17 years at Amazon, Kala Roberts has driven product and tech strategy across multiple business units including Retail Finance, Multi-Channel Fulfillment, AWS, Digital & Devices, and 3P partner distribution. She specializes in delivering products that align customer satisfaction with top-line growth. Throughout her career, she has learned that bringing people together results in the best, most innovative solutions — whether white boarding ideas across engineering teams or aligning strategic priorities with business leaders. She thrives on turning ambiguity into clarity and delivering products that matter. Beyond product management, she enjoys building web platforms — handling everything from front-end design to DNS mapping and deployment infrastructure.
+Over 17 years at Amazon, Kala Roberts has driven product and tech strategy across multiple business units including Retail Finance, Multi-Channel Fulfillment, AWS, Digital & Devices, and 3P partner distribution. She specializes in delivering products that align customer satisfaction with top-line growth. Throughout her career, she has learned that the best outcomes happen when you rally teams around a clear vision, spin up scrappy prototypes to test ideas early, and let real insights guide the investment. She thrives on spotting people's core strengths and coaching them into the roles where they do their best work. Beyond product leadership, she enjoys building web platforms from the ground up — design through deployment.
 
 ## Career Highlights
 
 - Enterprise AI & Agentic Frameworks: GenAI workflows & agentic PoC design; RAG architecture & data foundations; natural language analytics & multi-source ingestion
 - Scaled Content & Distribution Systems: telecom & ISP distribution; subscription & device bundles; automated marketing & promotions systems
 - Product & Technical Leadership: zero-to-launch ownership & monetization strategy; cross-platform development & cloud strategy; stakeholder collaboration & data governance
-- Sales Enablement & Commercial Constructs: strategic partnerships & guided selling; automated CPQ & free cash flow modeling; B2B, B2C & B2B2C
+- Sales Enablement & Commercial Constructs: strategic partnerships & guided selling; automated CPQ & free cash flow modeling; B2B, B2C & B2B2C models
 
 ## Experience
 
@@ -33,7 +33,7 @@ Over 17 years at Amazon, Kala Roberts has driven product and tech strategy acros
 
 ## Also includes
 
-- Projects & Ventures: Power Capital website & deployment architecture (powercapital.cloud), plus partner case-study spotlights — a telecom broadband provider offering Prime to low-income internet customers, an AWS enterprise partner sales-enablement case study, and a merchant/seller impact testimonial for warehouse management SaaS
+- Passion Projects: volunteer web design and development for Power Capital, a fractional CFO practice (powercapital.cloud), and Kreation Studio, a suite of free, privacy-first creative web apps for kids starting with Comic Creator (kreationstudio.app)
 - Perspectives: the article "Lessons Learned Working at Amazon" and an embedded Amazon project highlights reel (video)
 - Hobbies: hiking, sailing, horseback riding, cooking recipes from around the world, and acrylic painting (an interactive art gallery)
 - Recommendations: endorsements from colleagues

@@ -12,7 +12,7 @@ A clean, one-page site featuring:
 
 - **Intro** — Professional summary and leadership philosophy, alongside a headshot
 - **Career Highlights** — A scannable 2×2 grid of core areas of focus
-- **Independent Projects** — Two independently designed and built web platforms: a CMS-driven business website and a privacy-first web app
+- **Passion Projects** — Community-focused builds outside the day job: a volunteer CMS-driven website for a fractional CFO practice and a suite of free, privacy-first creative web apps for kids
 - **Experience** — 17 years of product strategy across multiple Amazon teams, with expandable role details
 - **Recommendations** — Endorsements from colleagues
 - **Perspectives** — A written article and an embedded highlight-reel video (opened in a modal)
