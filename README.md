@@ -1,5 +1,7 @@
 # Kala Roberts — Portfolio Site
 
+[![Site quality checks](https://github.com/KalaRoberts/kalaroberts.github.io/actions/workflows/quality.yml/badge.svg)](https://github.com/KalaRoberts/kalaroberts.github.io/actions/workflows/quality.yml)
+
 My professional portfolio: zero dependencies, zero hosting cost, and accessible to everyone.
 
 🔗 **Live site:** https://kalaroberts.github.io  
