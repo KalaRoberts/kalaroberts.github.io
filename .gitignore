@@ -1,0 +1,22 @@
+# Environment and secrets
+.env
+.env.*
+
+# Private notes and working documents
+Project-Notes.md
+HANDOFF*.md
+*.docx
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+
+# Local caches and scratch files
+node_modules/
+*.log
+*.tmp
