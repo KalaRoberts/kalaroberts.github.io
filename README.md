@@ -38,7 +38,7 @@ flowchart LR
 | Decision | Alternative considered | Why | Trade-off accepted |
 |---|---|---|---|
 | Single-file static site | React/Next.js or a site builder | A one-page site doesn't need a framework; nothing to build, patch, or upgrade, and anyone can audit it in one file | ~25 KB of inline CSS makes the file long; acceptable at this size |
-| Native `<dialog>` and `<details>` | A JS modal/accordion library | Built-in keyboard and screen-reader behavior with zero dependencies | Fewer animation options |
+| Native `<dialog>` and `<details>` | A JS modal/accordion library | Built-in keyboard and screen-reader behavior with zero runtime JS/CSS frameworks or build dependencies | Fewer animation options |
 | Video on Cloudflare R2 | Keeping the MP4 in the repo, or YouTube | Keeps the deployed site small, and avoids a third-party player, ads, and recommended videos | One more service to manage |
 | Hand-written GA4 events | Google Tag Manager | One small delegated listener covers every interaction, with no extra container to load or configure | New events need a code change |
 | Layered docs (README → `llms.txt` → `llms-full.txt`) | README only | People, search engines, and AI tools each get the right level of detail | Three files to keep in sync on every content change |
