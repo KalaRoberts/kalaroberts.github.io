@@ -61,6 +61,14 @@ Google Analytics 4 tracks these custom events, each chosen to answer a specific 
 - **Performance:** mobile-first layout, lazy-loaded images, system fonts, and a video that downloads nothing until its modal is opened (`preload="none"`)
 - **Discoverability:** canonical URL, Open Graph and Twitter cards with a custom 1200×630 share image, JSON-LD `ProfilePage` structured data, `sitemap.xml`, `robots.txt`, `llms.txt` summaries for AI tools, and Google Search Console verification
 
+## Lighthouse Scores
+
+| Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
+|:---:|:---:|:---:|:---:|:---:|
+| 100 | 100 | 100 | 100 | 3/3 |
+
+Mobile scores from [PageSpeed Insights](https://pagespeed.web.dev/report?url=https://kalaroberts.github.io/), December 14, 2026. Run the test yourself with that link to see current results. Lighthouse also runs on every push through the GitHub Actions quality checks. Agentic Browsing is a newer Google category that checks how well AI agents can read the site, including its `llms.txt`.
+
 ## Known Limitations & What's Next
 
 - **Sitemap fetching:** Search Console reports "Couldn't fetch" for the sitemap, a pattern widely reported on `*.github.io` addresses. The homepage is indexed regardless, so for a one-page site I've chosen not to chase it.
