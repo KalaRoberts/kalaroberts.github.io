@@ -909,7 +909,7 @@ footer {
   <div class="topnav">
     <div class="wrap">
       <a class="brand" href="#top">Kala <span>Roberts</span></a>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">
         <span></span><span></span><span></span>
       </button>
       <nav id="siteNav" onclick="closeNav()">
@@ -1187,7 +1187,7 @@ footer {
 
   <!-- Highlights reel modal -->
   <dialog id="reelDialog" class="reel-dialog" aria-label="Amazon Project Highlights video">
-    <button class="reel-close" onclick="closeReel()" aria-label="Close">&times;</button>
+    <button type="button" class="reel-close" onclick="closeReel()" aria-label="Close">&times;</button>
     <video id="reelVideo" controls playsinline preload="none" poster="kala-highlights-poster.jpg">
       <source src="https://pub-a75c6878c96148b5a623250c6b898b8c.r2.dev/kala-highlights.mp4" type="video/mp4" />
       Your browser doesn’t support embedded video.
@@ -1197,11 +1197,11 @@ footer {
 
   <!-- Art lightbox -->
   <div class="lightbox" id="artLightbox" role="dialog" aria-modal="true" aria-label="Artwork detail" onclick="if(event.target===this)closeArt()">
-    <button class="lightbox-close" onclick="closeArt()" aria-label="Close">&times;</button>
+    <button type="button" class="lightbox-close" onclick="closeArt()" aria-label="Close">&times;</button>
     <div class="lightbox-inner">
       <div class="frame lightbox-frame">
         <div class="mat">
-          <img id="lbImg" src="" alt="" />
+          <img id="lbImg" alt="" />
         </div>
       </div>
       <div class="lightbox-text">

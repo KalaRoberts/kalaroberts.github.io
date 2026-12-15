@@ -64,6 +64,7 @@ Google Analytics 4 tracks these custom events, each chosen to answer a specific 
 ## Known Limitations & What's Next
 
 - **Sitemap fetching:** Search Console reports "Couldn't fetch" for the sitemap, a pattern widely reported on `*.github.io` addresses. The homepage is indexed regardless, so for a one-page site I've chosen not to chase it.
+- **HTML validation:** the `element-permitted-content` rule is turned off. The project cards, art gallery, and Experience cards put block elements inside clickable buttons and expandable summaries. Browsers and screen readers handle this correctly, so I chose not to restructure working, accessible markup just to satisfy a strict rule.
 - **Video address:** the video uses R2's public development address, which Cloudflare rate-limits and doesn't recommend for production.
 - **Next:** a custom domain would fix both, and give the site a more polished address.
 

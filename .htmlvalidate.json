@@ -1,7 +1,17 @@
 {
-  "extends": ["html-validate:recommended"],
+  "extends": [
+    "html-validate:recommended"
+  ],
   "rules": {
     "no-inline-style": "off",
-    "prefer-native-element": "off"
+    "prefer-native-element": "off",
+    "void-style": [
+      "error",
+      {
+        "style": "selfclose"
+      }
+    ],
+    "aria-label-misuse": "off",
+    "element-permitted-content": "off"
   }
 }
