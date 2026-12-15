@@ -27,14 +27,15 @@ Over 17 years at Amazon, Kala Roberts has driven product and tech strategy acros
 
 ## Links
 
-- Live site: https://kalaroberts.github.io/
-- LinkedIn: https://www.linkedin.com/in/kalaroberts/
-- Article — "Lessons Learned Working at Amazon": https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/
+- [Live site](https://kalaroberts.github.io/): Kala's portfolio and professional site
+- [LinkedIn](https://www.linkedin.com/in/kalaroberts/): professional profile
+- [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/): article on LinkedIn
+- [Source code](https://github.com/KalaRoberts/kalaroberts.github.io): the site's public GitHub repository
 
 ## Also includes
 
-- Passion Projects: volunteer web design and development for Power Capital, a fractional CFO practice (powercapital.cloud), and Kreation Studio, a suite of free, privacy-first creative web apps for kids starting with Comic Creator (kreationstudio.app)
+- Passion Projects: volunteer web design and development for [Power Capital](https://powercapital.cloud), a fractional CFO practice, and [Kreation Studio](https://kreationstudio.app/), a suite of free, privacy-first creative web apps for kids starting with Comic Creator
 - Perspectives: the article "Lessons Learned Working at Amazon" and an embedded Amazon project highlights reel (video)
 - Hobbies: hiking, sailing, horseback riding, cooking recipes from around the world, and acrylic painting (an interactive art gallery)
 - Recommendations: endorsements from colleagues
-- About this site: designed, built, and deployed by Kala in plain HTML, CSS, and JavaScript (no frameworks or build step), hosted on GitHub Pages; source at https://github.com/KalaRoberts/kalaroberts.github.io
+- About this site: designed, built, and deployed by Kala in plain HTML, CSS, and JavaScript (no frameworks or build step), hosted on GitHub Pages

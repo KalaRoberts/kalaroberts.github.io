@@ -36,8 +36,8 @@ For a deeper look into her approach to navigating ambiguity, scaling global prod
 
 Outside of her day job, Kala loves building useful things for the community — whether that's coding free creative tools for her kids' classrooms or volunteering web design for family.
 
-- Power Capital — Volunteer Web Design & Development: Designed, built, and deployed a custom web presence for her husband's fractional CFO practice. Created the website on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated contact form. (https://powercapital.cloud)
-- Kreation Studio — Free Enrichment Web Apps: Built a suite of free creative tools for kids at her son's elementary school — starting with Comic Creator — with no ads, no paywalls, and no cookies. Engineered with a browser-first architecture so students can create, save locally on their own device, and export stories safely without logins or tracking. (https://kreationstudio.app/)
+- [Power Capital](https://powercapital.cloud) — Volunteer Web Design & Development: Designed, built, and deployed a custom web presence for her husband's fractional CFO practice. Created the website on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated contact form.
+- [Kreation Studio](https://kreationstudio.app/) — Free Enrichment Web Apps: Built a suite of free creative tools for kids at her son's elementary school — starting with Comic Creator — with no ads, no paywalls, and no cookies. Engineered with a browser-first architecture so students can create, save locally on their own device, and export stories safely without logins or tracking.
 ## Experience
 
 ### Principal Product Manager – Tech, Amazon Fuse
@@ -105,11 +105,11 @@ Kala enjoys hiking, sailing, and horseback riding. She also loves experimenting 
 
 ## About This Site
 
-Kala designed, built, and deployed this site herself. It is a hand-coded single page written in plain HTML5, CSS3, and vanilla JavaScript, with no frameworks, libraries, or build step. It runs on GitHub Pages, and the highlights video is served from Cloudflare R2 object storage. The site uses native browser features for its popups and expandable sections, includes an animated canvas background that respects reduced-motion settings, and was built with accessibility, search visibility (structured data, sitemap, and Search Console), and Google Analytics 4 event tracking in mind. The source code is public at https://github.com/KalaRoberts/kalaroberts.github.io.
+Kala designed, built, and deployed this site herself. It is a hand-coded single page written in plain HTML5, CSS3, and vanilla JavaScript, with no frameworks, libraries, or build step. It runs on GitHub Pages, and the highlights video is served from Cloudflare R2 object storage. The site uses native browser features for its popups and expandable sections, includes an animated canvas background that respects reduced-motion settings, and was built with accessibility, search visibility (structured data, sitemap, and Search Console), and Google Analytics 4 event tracking in mind. The source code is [public on GitHub](https://github.com/KalaRoberts/kalaroberts.github.io).
 
 ## Links
 
-- Live site: https://kalaroberts.github.io/
-- LinkedIn: https://www.linkedin.com/in/kalaroberts/
-- Article — "Lessons Learned Working at Amazon": https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/
-- Source code: https://github.com/KalaRoberts/kalaroberts.github.io
+- [Live site](https://kalaroberts.github.io/): Kala's portfolio and professional site
+- [LinkedIn](https://www.linkedin.com/in/kalaroberts/): professional profile
+- [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/): article on LinkedIn
+- [Source code](https://github.com/KalaRoberts/kalaroberts.github.io): the site's public GitHub repository
