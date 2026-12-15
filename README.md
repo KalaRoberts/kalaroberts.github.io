@@ -1,72 +1,92 @@
-# Kala Roberts — Portfolio & Professional Site
+# Kala Roberts — Portfolio Site
 
-A responsive, zero-dependency single-page personal portfolio hosted on GitHub Pages.
+My professional portfolio: zero dependencies, zero hosting cost, and accessible to everyone.
 
 🔗 **Live site:** https://kalaroberts.github.io  
 🔗 **LinkedIn:** [kalaroberts](https://linkedin.com/in/kalaroberts)  
 🔗 **Article:** [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/)
 
-## Overview
+## The Problem
 
-A clean, one-page site featuring:
+I wanted a portfolio site that tells my professional story in one place and that I can share with anyone, including people who don't have a LinkedIn account. I also wanted it to cost nothing to build and nothing to run. That gave me three requirements:
 
-- **Intro** — Professional summary and leadership philosophy, alongside a headshot
-- **Career Highlights** — A scannable 2×2 grid of core areas of focus
-- **Passion Projects** — Community-focused builds outside the day job: a volunteer CMS-driven website for a fractional CFO practice and a suite of free, privacy-first creative web apps for kids
-- **Experience** — 17 years of product strategy across multiple Amazon teams, with expandable role details
-- **Recommendations** — Endorsements from colleagues
-- **Perspectives** — A written article and an embedded highlight-reel video (opened in a modal)
-- **Hobbies** — Personal interests, including an interactive art gallery
+| Goal | How the site meets it |
+|---|---|
+| Zero cost to build | Hand-written HTML, CSS, and JavaScript; no paid themes, site builders, or frameworks |
+| Zero operational cost | Free static hosting on GitHub Pages and the free tier of Cloudflare R2; no servers, databases, or build pipeline to maintain |
+| Shareable with anyone | A public site with no sign-in or account required, usable by keyboard and screen reader |
 
-## Technical Architecture & Built With
+## Architecture
 
-- **Core:** Pure HTML5, CSS3, and vanilla JavaScript in a single self-contained `index.html` — no frameworks, libraries, or build step
-- **Visuals:** Custom animated particle-network background via HTML canvas
-- **Accessibility:** Semantic HTML landmarks, keyboard-focusable cards with visible focus rings, `aria-label`s on icon links and modals, native `<dialog>` modals (video reel and art lightbox) and `<details>`/`<summary>` collapsible cards, `prefers-reduced-motion` compliance, and descriptive `alt` text throughout
-- **Performance:** Fully responsive (mobile-first) design, dark theme, lazy-loaded imagery, and optimized media assets. The ~20 MB highlights reel is served from Cloudflare R2 object storage and loads only when its modal opens (`preload="metadata"`), keeping the repo and initial page load lightweight
-- **Analytics:** Google Analytics 4 via the Google tag (gtag.js), plus a lightweight delegated-listener script for custom events: `card_open`, `art_view`, `experience_expand`, `video_play`, `video_download`, `nav_click`, and `outbound_click`, each with descriptive event parameters
-- **SEO & Search:** Semantic HTML landmarks (`<main>`, single `<h1>`, clean heading hierarchy), canonical URL, descriptive meta tags, Open Graph / Twitter social preview tags with a custom 1200×630 share card and `summary_large_image` card type (plus large image-preview hints for rich search thumbnails), JSON-LD `ProfilePage` structured data (with a `Person` main entity and the headshot as the primary image), a `sitemap.xml` + `robots.txt`, `llms.txt` + `llms-full.txt` summaries for AI crawlers, and Google Search Console verification for indexing
+```mermaid
+flowchart LR
+    V[Visitor] --> GP[GitHub Pages<br/>index.html + images]
+    GP -->|on demand| R2[Cloudflare R2<br/>highlights video]
+    GP -->|custom events| GA[Google Analytics 4]
+    C[Search engines &<br/>AI crawlers] --> META[JSON-LD · sitemap.xml<br/>robots.txt · llms.txt]
+```
 
-## Design System
+- **One page, one file:** HTML, CSS, and vanilla JavaScript live in a single `index.html`
+- **Hosting:** GitHub Pages serves the repo root on `main`; every push redeploys in a minute or two
+- **Media:** the ~20 MB highlights video is served from Cloudflare R2, not the repo
+- **Sections:** intro, career highlights, passion projects, experience, recommendations, perspectives, and hobbies (including an interactive art gallery)
 
-- **Palette:** background `#0d0b08`, text `#f0ece6`, muted `#a39d94`, accent `#ff7a4d`, border `#2a2620`, cards `rgba(31,28,22,0.72)`
-- **Typography:** system font stack (Inter / -apple-system / Segoe UI) for fast rendering with no web-font requests
-- **Components:** frosted `.project-card` with hover lift and orange focus ring; native `<dialog>` modals; `<details>`/`<summary>` collapsible role cards
-- **Image specs:** 1400×350 banner thumbnails; 1200×630 Open Graph card
+## Key Decisions & Trade-offs
 
-## Key Engineering Decisions
+| Decision | Alternative considered | Why | Trade-off accepted |
+|---|---|---|---|
+| Single-file static site | React/Next.js or a site builder | A one-page site doesn't need a framework; nothing to build, patch, or upgrade, and anyone can audit it in one file | ~25 KB of inline CSS makes the file long; acceptable at this size |
+| Native `<dialog>` and `<details>` | A JS modal/accordion library | Built-in keyboard and screen-reader behavior with zero dependencies | Fewer animation options |
+| Video on Cloudflare R2 | Keeping the MP4 in the repo, or YouTube | Keeps the deployed site small, and avoids a third-party player, ads, and recommended videos | One more service to manage |
+| Hand-written GA4 events | Google Tag Manager | One small delegated listener covers every interaction, with no extra container to load or configure | New events need a code change |
+| Layered docs (README → `llms.txt` → `llms-full.txt`) | README only | People, search engines, and AI tools each get the right level of detail | Three files to keep in sync on every content change |
 
-- **Single-file architecture:** HTML, CSS, and JS live inline in `index.html`, so the site deploys anywhere with no tooling and is easy to audit
-- **Native browser features over libraries:** `<dialog>` and `<details>` provide modals and accordions with built-in keyboard and screen-reader support, so no JS framework is needed
-- **Large media offloaded:** the video reel moved from the repo to Cloudflare R2 as a direct MP4 link. Playback is unchanged, there's no third-party player or ads, and the deployed site stays small
-- **Accessibility and motion:** the canvas animation draws a single static frame when `prefers-reduced-motion` is set
-- **Layered documentation:** README (overview) → `llms.txt` (concise) → `llms-full.txt` (full content) are kept in sync so people, search engines, and AI tools all get accurate context
+## Measuring Success
+
+Google Analytics 4 tracks these custom events, each chosen to answer a specific question:
+
+| Event | Question it answers |
+|---|---|
+| `card_open`, `outbound_click` | Which projects and articles do visitors actually open? |
+| `experience_expand` | Which roles get read in detail? |
+| `video_play`, `video_download` | Does the highlights reel earn attention? |
+| `art_view` | Do visitors engage with the personal side of the page? |
+| `nav_click` | Which sections do visitors jump to first? |
+
+## Accessibility, Performance & Discoverability
+
+- **Accessibility:** semantic landmarks, a single `<h1>`, keyboard-focusable cards with visible focus rings, `aria-label`s on icon links and modals, descriptive `alt` text, and a canvas animation that draws a single static frame when `prefers-reduced-motion` is set
+- **Performance:** mobile-first layout, lazy-loaded images, system fonts, and a video that downloads nothing until its modal is opened (`preload="none"`)
+- **Discoverability:** canonical URL, Open Graph and Twitter cards with a custom 1200×630 share image, JSON-LD `ProfilePage` structured data, `sitemap.xml`, `robots.txt`, `llms.txt` summaries for AI tools, and Google Search Console verification
+
+## Known Limitations & What's Next
+
+- **Sitemap fetching:** Search Console reports "Couldn't fetch" for the sitemap, a pattern widely reported on `*.github.io` addresses. The homepage is indexed regardless, so for a one-page site I've chosen not to chase it.
+- **Video address:** the video uses R2's public development address, which Cloudflare rate-limits and doesn't recommend for production.
+- **Next:** a custom domain would fix both, and give the site a more polished address.
 
 ## Repository Structure
 
 ```text
-index.html                       Single-file core architecture (HTML + CSS + JS inline)
-kala-headshot.jpg                Hero professional headshot
-og-card.jpg                      1200×630 Open Graph / Twitter social share card
-(kala-highlights.mp4)            Amazon project highlights reel (opens in a modal), hosted on Cloudflare R2, not in this repo
-kala-highlights-poster.jpg       Poster frame for the reel video player
-kala-highlights-thumb.jpg        Banner thumbnail for the highlights reel card
-leadership-principles-thumb.jpg  Banner thumbnail for the Writing & Reflections card
-art-*.jpg                        Interactive gallery artwork assets
+index.html                       The entire site: HTML, CSS, and JS inline
+kala-headshot.jpg                Hero headshot
+og-card.jpg                      1200×630 social share card
+kala-highlights-poster.jpg       Poster frame for the video player
+kala-highlights-thumb.jpg        Thumbnail for the highlights reel card
+leadership-principles-thumb.jpg  Thumbnail for the Writing & Reflections card
+art-*.jpg                        Art gallery images
 favicon.ico / *.png              Site icons
-sitemap.xml                      Sitemap for search engine discovery
-robots.txt                       Crawler directives (allows all, points to sitemap)
-llms.txt                         Structured site summary for AI crawlers / LLMs
-llms-full.txt                    Expanded full-content version for AI crawlers / LLMs
+sitemap.xml                      Sitemap for search engines
+robots.txt                       Crawler rules (allows all, points to the sitemap)
+llms.txt                         Concise site summary for AI tools
+llms-full.txt                    Full-content version for AI tools
 ```
 
-## Local Preview
+The highlights video (`kala-highlights.mp4`) is hosted on Cloudflare R2, not in this repo.
 
-Open `index.html` in any web browser — no server or build step needed.
+## Run Locally
 
-## Deployment
-
-Hosted on **GitHub Pages**, served directly from the repository root on the `main` branch. Any push to `main` automatically redeploys the live site within a minute or two — no build pipeline required.
+Open `index.html` in any web browser. No server or build step needed.
 
 ## License
 
