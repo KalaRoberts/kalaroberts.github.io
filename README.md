@@ -71,7 +71,6 @@ Mobile and desktop scores from [PageSpeed Insights](https://pagespeed.web.dev/re
 
 ## Known Limitations & What's Next
 
-- **Sitemap fetching:** on the original `kalaroberts.github.io` address, Search Console reported "Couldn't fetch" for the sitemap, a pattern widely reported on `*.github.io` addresses. The site moved to the custom domain `kalaroberts.dev` in December 2026, which is expected to resolve this.
 - **HTML validation:** the `element-permitted-content` rule is turned off. The project cards, art gallery, and Experience cards put block elements inside clickable buttons and expandable summaries. Browsers and screen readers handle this correctly, so I chose not to restructure working, accessible markup just to satisfy a strict rule.
 - **Video address:** the video uses R2's public development address, which Cloudflare rate-limits. This is fine for my expected site traffic.
 - **Next:** move the video to a custom R2 domain (e.g. a `kalaroberts.dev` subdomain) if traffic ever calls for it.
