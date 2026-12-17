@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kalaroberts.github.io/sitemap.xml
+Sitemap: https://kalaroberts.dev/sitemap.xml

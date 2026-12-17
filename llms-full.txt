@@ -2,7 +2,7 @@
 
 > Kala Roberts is a product leader with 17+ years at Amazon, driving product and technology strategy across Retail Finance, Multi-Channel Fulfillment, AWS, Digital & Devices, and 3P partner distribution. She specializes in delivering products that align customer satisfaction with top-line growth, with deep expertise in enterprise AI, platform monetization, subscription and device bundling, and commercial deal constructs.
 
-This is the full-content version of the personal portfolio and professional site of Kala Roberts, hosted at https://kalaroberts.github.io/.
+This is the full-content version of the personal portfolio and professional site of Kala Roberts, hosted at https://kalaroberts.dev/.
 
 ## About
 
@@ -109,7 +109,7 @@ Kala designed, built, and deployed this site herself. It is a hand-coded single 
 
 ## Links
 
-- [Live site](https://kalaroberts.github.io/): Kala's portfolio and professional site
+- [Live site](https://kalaroberts.dev/): Kala's portfolio and professional site
 - [LinkedIn](https://www.linkedin.com/in/kalaroberts/): professional profile
 - [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/): article on LinkedIn
 - [Source code](https://github.com/KalaRoberts/kalaroberts.github.io): the site's public GitHub repository

@@ -4,7 +4,7 @@
 
 My professional portfolio: zero dependencies, zero hosting cost, and accessible to everyone.
 
-🔗 **Live site:** https://kalaroberts.github.io  
+🔗 **Live site:** https://kalaroberts.dev (the original https://kalaroberts.github.io address redirects here)  
 🔗 **LinkedIn:** [kalaroberts](https://linkedin.com/in/kalaroberts)  
 🔗 **Article:** [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/)
 
@@ -67,14 +67,14 @@ Google Analytics 4 tracks these custom events, each chosen to answer a specific 
 |:---:|:---:|:---:|:---:|:---:|
 | 100 | 100 | 100 | 100 | 3/3 |
 
-Mobile scores from [PageSpeed Insights](https://pagespeed.web.dev/report?url=https://kalaroberts.github.io/), December 14, 2026. Run the test yourself with that link to see current results. Lighthouse also runs on every push through the GitHub Actions quality checks. Agentic Browsing is a newer Google category that checks how well AI agents can read the site, including its `llms.txt`.
+Mobile and desktop scores from [PageSpeed Insights](https://pagespeed.web.dev/report?url=https://kalaroberts.dev/), December 17, 2026. Run the test yourself with that link to see current results. Lighthouse also runs on every push through the GitHub Actions quality checks. Agentic Browsing is a newer Google category that checks how well AI agents can read the site, including its `llms.txt`.
 
 ## Known Limitations & What's Next
 
-- **Sitemap fetching:** Search Console reports "Couldn't fetch" for the sitemap, a pattern widely reported on `*.github.io` addresses. The homepage is indexed regardless, so for a one-page site I've chosen not to chase it.
+- **Sitemap fetching:** on the original `kalaroberts.github.io` address, Search Console reported "Couldn't fetch" for the sitemap, a pattern widely reported on `*.github.io` addresses. The site moved to the custom domain `kalaroberts.dev` in December 2026, which is expected to resolve this.
 - **HTML validation:** the `element-permitted-content` rule is turned off. The project cards, art gallery, and Experience cards put block elements inside clickable buttons and expandable summaries. Browsers and screen readers handle this correctly, so I chose not to restructure working, accessible markup just to satisfy a strict rule.
 - **Video address:** the video uses R2's public development address, which Cloudflare rate-limits. This is fine for my expected site traffic.
-- **Next:** a custom domain would resolve the sitemap and video limits, if traffic or search visibility ever called for it.
+- **Next:** move the video to a custom R2 domain (e.g. a `kalaroberts.dev` subdomain) if traffic ever calls for it.
 
 ## Repository Structure
 
