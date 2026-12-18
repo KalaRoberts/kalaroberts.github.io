@@ -261,7 +261,6 @@
     @media (prefers-reduced-motion: reduce) { .acc-chevron { transition: none; } }
 
     /* Collapsible cards — title/subtitle visible, bullets hidden by default */
-    details.card-collapse { }
     details.card-collapse > summary {
       list-style: none;
       cursor: pointer;
@@ -458,6 +457,13 @@
       inset: 0;
       z-index: 100;
       display: none;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      border: 0;
+      color: inherit;
       align-items: center;
       justify-content: center;
       padding: 32px;
@@ -465,7 +471,8 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
     }
-    .lightbox.open { display: flex; }
+    .lightbox[open] { display: flex; }
+    .lightbox::backdrop { background: transparent; }
     .lightbox-inner {
       display: flex;
       flex-direction: column;
@@ -746,7 +753,6 @@
 
     /* Respect reduced-motion preference */
     @media (prefers-reduced-motion: reduce) {
-      #bg-canvas { display: none; }
       * { scroll-behavior: auto !important; }
       .art-piece:hover .frame, .rec-card:hover, .btn:hover { transition: none; }
     }
@@ -799,10 +805,10 @@ footer {
   <div class="topnav">
     <div class="wrap">
       <a class="brand" href="#top">Kala <span>Roberts</span></a>
-      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" onclick="toggleNav()">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <nav id="siteNav" onclick="closeNav()">
+      <nav id="siteNav">
         <a href="#expertise">Career Highlights</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Experience</a>
@@ -822,7 +828,7 @@ footer {
           During my 17 years at Amazon, I have driven product and tech strategy across multiple business units including Retail Finance, Multi-Channel Fulfillment, AWS, Digital &amp; Devices, and 3P partner distribution. I specialize in delivering products that align customer satisfaction with top-line growth. Throughout my career, I’ve learned that the best outcomes happen when you rally teams around a clear vision, spin up scrappy prototypes to test ideas early, and let real insights guide the investment. Outside of my day job, I love building useful things for the community&mdash;whether that’s coding free creative tools for my kids' classrooms or volunteering web design for family and friends.
         </p>
       </div>
-      <img class="hero-photo" src="kala-headshot.jpg" alt="Kala Roberts" />
+      <img class="hero-photo" src="kala-headshot.jpg" alt="Kala Roberts" width="712" height="964" />
     </header>
 
     <main>
@@ -1029,15 +1035,15 @@ footer {
       </div>
       <a class="project-card" href="https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/" target="_blank" rel="noopener">
         <div class="reel-thumb">
-          <img class="article-banner" src="article-banner.jpg" alt="Lessons Learned Working at Amazon for 14 Years — article by Kala Roberts" loading="lazy" decoding="async" />
+          <img class="article-banner" src="article-banner.jpg" alt="Lessons Learned Working at Amazon for 14 Years — article by Kala Roberts" width="1740" height="321" loading="lazy" decoding="async" />
         </div>
         <h3>Writing &amp; Reflections</h3>
         <p>I’ve written about how I’ve scaled at Amazon over the years. For a deeper look into my approach to navigating ambiguity, scaling global products, and driving high-velocity decision-making, read my article.</p>
         <span class="project-link">Lessons Learned Working at Amazon (LinkedIn) &rarr;</span>
       </a>
-      <button type="button" class="project-card reel-card" onclick="openReel()">
+      <button type="button" class="project-card reel-card">
         <div class="reel-thumb">
-          <img src="leadership-principles-thumb.jpg" alt="Amazon Project Highlights reel — Amazon Leadership Principles" loading="lazy" decoding="async" />
+          <img src="leadership-principles-thumb.jpg" alt="Amazon Project Highlights reel — Amazon Leadership Principles" width="1400" height="350" loading="lazy" decoding="async" />
           <span class="reel-play" aria-hidden="true"></span>
         </div>
         <h3>Amazon Project Highlights</h3>
@@ -1053,17 +1059,17 @@ footer {
         <p>I enjoy hiking, sailing, and horseback riding. I also love experimenting with different recipes from cultures around the world to try with my family. Lately, I’ve gotten into acrylic painting. Click the samples of my work below to learn about my inspiration.</p>
       </div>
       <div class="gallery-wall">
-        <button type="button" class="art-piece" onclick="openArt(this)" data-title="My version of Starry Night" data-desc="I’ve always been drawn to Starry Night — the way Van Gogh turned a quiet night into something that comes alive — so I tried to recreate it. What I loved most about this painting was letting go of perfection. Not replicating a scene, but going with the flow." data-src="art-starry-night.jpg">
+        <button type="button" class="art-piece" data-title="My version of Starry Night" data-desc="I’ve always been drawn to Starry Night — the way Van Gogh turned a quiet night into something that comes alive — so I tried to recreate it. What I loved most about this painting was letting go of perfection. Not replicating a scene, but going with the flow." data-src="art-starry-night.jpg">
           <div class="frame">
             <div class="mat"><img loading="lazy" decoding="async" width="834" height="648" src="art-starry-night.jpg" alt="Acrylic painting — a Starry Night interpretation with swirling sky and cypress tree" /></div>
           </div>
         </button>
-        <button type="button" class="art-piece" onclick="openArt(this)" data-title="Owning the Night" data-desc="I painted these women as pure color and posture. Strip away the details and what’s left is friendship and confidence." data-src="art-three-women.jpg">
+        <button type="button" class="art-piece" data-title="Owning the Night" data-desc="I painted these women as pure color and posture. Strip away the details and what’s left is friendship and confidence." data-src="art-three-women.jpg">
           <div class="frame">
             <div class="mat"><img loading="lazy" decoding="async" width="564" height="664" src="art-three-women.jpg" alt="Acrylic painting — three women in red, orange, and yellow gowns on a starry night" /></div>
           </div>
         </button>
-        <button type="button" class="art-piece" onclick="openArt(this)" data-title="Autumn Geese" data-desc="I enjoy hiking in all seasons, but especially fall. It’s the perfect weather here on the east coast, the surroundings are vibrant with color, and if you hike early enough it’s peaceful — the stillness only broken by surrounding wildlife. I painted this to remind me of the serenity I find in nature." data-src="art-autumn-lake.jpg">
+        <button type="button" class="art-piece" data-title="Autumn Geese" data-desc="I enjoy hiking in all seasons, but especially fall. It’s the perfect weather here on the east coast, the surroundings are vibrant with color, and if you hike early enough it’s peaceful — the stillness only broken by surrounding wildlife. I painted this to remind me of the serenity I find in nature." data-src="art-autumn-lake.jpg">
           <div class="frame">
             <div class="mat"><img loading="lazy" decoding="async" width="1003" height="799" src="art-autumn-lake.jpg" alt="Acrylic painting — autumn trees and Canada geese reflected in a still lake" /></div>
           </div>
@@ -1076,7 +1082,7 @@ footer {
 
   <!-- Highlights reel modal -->
   <dialog id="reelDialog" class="reel-dialog" aria-label="Amazon Project Highlights video">
-    <button type="button" class="reel-close" onclick="closeReel()" aria-label="Close">&times;</button>
+    <button type="button" class="reel-close" aria-label="Close">&times;</button>
     <video id="reelVideo" controls playsinline preload="none" poster="kala-highlights-poster.jpg">
       <source src="https://pub-a75c6878c96148b5a623250c6b898b8c.r2.dev/kala-highlights.mp4" type="video/mp4" />
       Your browser doesn’t support embedded video.
@@ -1085,8 +1091,8 @@ footer {
   </dialog>
 
   <!-- Art lightbox -->
-  <div class="lightbox" id="artLightbox" role="dialog" aria-modal="true" aria-label="Artwork detail" onclick="if(event.target===this)closeArt()">
-    <button type="button" class="lightbox-close" onclick="closeArt()" aria-label="Close">&times;</button>
+  <dialog class="lightbox" id="artLightbox" aria-label="Artwork detail">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
     <div class="lightbox-inner">
       <div class="frame lightbox-frame">
         <div class="mat">
@@ -1098,7 +1104,7 @@ footer {
         <p id="lbDesc"></p>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <footer>
     <span class="footer-copy">© <span id="year"></span> Kala Roberts</span>
@@ -1128,6 +1134,8 @@ footer {
     (function () {
       var d = document.getElementById("reelDialog");
       if (!d) return;
+      document.querySelector(".reel-card").addEventListener("click", openReel);
+      d.querySelector(".reel-close").addEventListener("click", closeReel);
       // Click on the backdrop (outside the video) closes
       d.addEventListener("click", function (e) {
         if (e.target === d) closeReel();
@@ -1153,23 +1161,44 @@ footer {
       btn.classList.remove("open");
       btn.setAttribute("aria-expanded", "false");
     }
+    document.getElementById("navToggle").addEventListener("click", toggleNav);
+    document.getElementById("siteNav").addEventListener("click", closeNav);
 
-    // Art lightbox
+    // Art lightbox (native dialog: focus, Tab and Esc handled by the browser)
+    var artOpener = null;
     function openArt(el) {
-      document.getElementById("lbImg").src = el.getAttribute("data-src");
-      document.getElementById("lbImg").alt = el.getAttribute("data-title");
+      var d = document.getElementById("artLightbox");
+      var lb = document.getElementById("lbImg");
+      var thumb = el.querySelector("img");
+      artOpener = el;
+      lb.src = el.getAttribute("data-src");
+      lb.alt = (thumb && thumb.alt) || el.getAttribute("data-title") || "";
       document.getElementById("lbTitle").textContent = el.getAttribute("data-title");
       document.getElementById("lbDesc").textContent = el.getAttribute("data-desc");
-      document.getElementById("artLightbox").classList.add("open");
+      if (typeof d.showModal === "function") { d.showModal(); }
+      else { d.setAttribute("open", ""); }   // fallback
       document.body.style.overflow = "hidden";
     }
     function closeArt() {
-      document.getElementById("artLightbox").classList.remove("open");
-      document.body.style.overflow = "";
+      var d = document.getElementById("artLightbox");
+      if (typeof d.close === "function") { d.close(); }
+      else { d.removeAttribute("open"); onArtClosed(); }
     }
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeArt();
-    });
+    function onArtClosed() {
+      document.body.style.overflow = "";
+      if (artOpener) { artOpener.focus(); artOpener = null; }
+    }
+    (function () {
+      var d = document.getElementById("artLightbox");
+      document.querySelectorAll(".art-piece").forEach(function (btn) {
+        btn.addEventListener("click", function () { openArt(btn); });
+      });
+      d.querySelector(".lightbox-close").addEventListener("click", closeArt);
+      // Click on the dark background (outside the artwork) closes
+      d.addEventListener("click", function (e) { if (e.target === d) closeArt(); });
+      // Runs for every way of closing: button, background click, or Esc
+      d.addEventListener("close", onArtClosed);
+    })();
   </script>
   <script>
     // Lightweight particle-network background (no libraries).
@@ -1198,23 +1227,26 @@ footer {
         }));
       }
 
-      function step() {
+      // Draws one frame; when advance is true, particles move first.
+      function drawFrame(advance) {
         ctx.clearRect(0, 0, w, h);
         const linkDist = 130 * dpr;
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > w) p.vx *= -1;
-          if (p.y < 0 || p.y > h) p.vy *= -1;
+          if (advance) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
 
-          // gentle mouse attraction
-          if (mouse.x !== null) {
-            const dx = mouse.x - p.x, dy = mouse.y - p.y;
-            const d = Math.hypot(dx, dy);
-            if (d < 160 * dpr && d > 0.1) {
-              p.x += (dx / d) * 0.4 * dpr;
-              p.y += (dy / d) * 0.4 * dpr;
+            // gentle mouse attraction
+            if (mouse.x !== null) {
+              const dx = mouse.x - p.x, dy = mouse.y - p.y;
+              const d = Math.hypot(dx, dy);
+              if (d < 160 * dpr && d > 0.1) {
+                p.x += (dx / d) * 0.4 * dpr;
+                p.y += (dy / d) * 0.4 * dpr;
+              }
             }
           }
 
@@ -1241,20 +1273,33 @@ footer {
             }
           }
         }
-        requestAnimationFrame(step);
       }
 
-      addEventListener("resize", () => { size(); makeParticles(); });
-      addEventListener("mousemove", (e) => { mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr; });
-      addEventListener("mouseout", () => { mouse.x = null; mouse.y = null; });
-
       const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let raf = null;
+      function loop() {
+        if (document.hidden) { raf = null; return; }   // pause in background tabs
+        drawFrame(true);
+        raf = requestAnimationFrame(loop);
+      }
+      function start() { if (!reduceMotion && !raf && !document.hidden) raf = requestAnimationFrame(loop); }
+
+      function resetMouse() { mouse.x = null; mouse.y = null; }
+      addEventListener("resize", () => { size(); makeParticles(); if (reduceMotion) drawFrame(false); });
+      // Mouse only: touch taps shouldn't leave particles pulled toward the last touch point
+      addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr;
+      });
+      document.documentElement.addEventListener("mouseleave", resetMouse);
+      addEventListener("blur", resetMouse);
+      document.addEventListener("visibilitychange", start);
+
       size(); makeParticles();
       if (reduceMotion) {
-        // Draw a single static frame instead of animating.
-        ctx.clearRect(0, 0, w, h);
+        drawFrame(false);   // a single static frame, no animation loop
       } else {
-        step();
+        start();
       }
     })();
   </script>
@@ -1276,8 +1321,6 @@ footer {
           track("card_open", { card_name: label(el) });
         } else if (el.closest("#siteNav")) {
           track("nav_click", { section: el.getAttribute("href") });
-        } else if (el.tagName === "A" && el.href.indexOf("kala-highlights.mp4") !== -1) {
-          track("video_download", {});
         } else if (el.tagName === "A" && el.hostname && el.hostname !== location.hostname) {
           track("outbound_click", { link_text: label(el), link_url: el.href });
         }
