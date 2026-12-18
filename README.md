@@ -30,7 +30,7 @@ flowchart LR
 
 - **One page, one file:** HTML, CSS, and vanilla JavaScript live in a single `index.html`
 - **Hosting:** GitHub Pages serves the repo root on `main`; every push redeploys in a minute or two
-- **Media:** the ~20 MB highlights video is served from Cloudflare R2, not the repo
+- **Media:** the ~20 MB highlights video is served from Cloudflare R2 on the custom domain `media.kalaroberts.dev`, not the repo
 - **Sections:** intro, career highlights, passion projects, experience, recommendations, perspectives, and hobbies (including an interactive art gallery)
 
 ## Key Decisions & Trade-offs
@@ -72,8 +72,6 @@ Mobile and desktop scores from [PageSpeed Insights](https://pagespeed.web.dev/re
 ## Known Limitations & What's Next
 
 - **HTML validation:** the `element-permitted-content` rule is turned off. The project cards, art gallery, and Experience cards put block elements inside clickable buttons and expandable summaries. Browsers and screen readers handle this correctly, so I chose not to restructure working, accessible markup just to satisfy a strict rule.
-- **Video address:** the video uses R2's public development address, which Cloudflare rate-limits. This is fine for my expected site traffic.
-- **Next:** move the video to a custom R2 domain (e.g. a `kalaroberts.dev` subdomain) if traffic ever calls for it.
 
 ## Repository Structure
 
@@ -93,7 +91,7 @@ llms.txt                         Concise site summary for AI tools
 llms-full.txt                    Full-content version for AI tools
 ```
 
-The highlights video (`kala-highlights.mp4`) is hosted on Cloudflare R2, not in this repo.
+The highlights video (`kala-highlights.mp4`) is hosted on Cloudflare R2 at `https://media.kalaroberts.dev/kala-highlights.mp4`, not in this repo.
 
 ## Run Locally
 
