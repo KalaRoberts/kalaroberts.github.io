@@ -6,7 +6,7 @@ This is the full-content version of the personal portfolio and professional site
 
 ## About
 
-Over 17 years at Amazon, Kala Roberts has driven product and tech strategy across multiple business units including Retail Finance, Multi-Channel Fulfillment, AWS, Digital & Devices, and 3P partner distribution. She specializes in delivering products that align customer satisfaction with top-line growth. Throughout her career, she has learned that the best outcomes happen when you rally teams around a clear vision, spin up scrappy prototypes to test ideas early, and let real insights guide the investment. She thrives on spotting people's core strengths and coaching them into the roles where they do their best work. Beyond product leadership, she enjoys building web platforms from the ground up — design through deployment.
+During her 17 years at Amazon, Kala Roberts has driven product and tech strategy across multiple business units including Retail Finance, Multi-Channel Fulfillment, AWS, Digital & Devices, and 3P partner distribution. She specializes in delivering products that align customer satisfaction with top-line growth. Throughout her career, she has learned that the best outcomes happen when you rally teams around a clear vision, spin up scrappy prototypes to test ideas early, and let real insights guide the investment. Outside of her day job, she loves building useful things for the community — whether that's coding free creative tools for her kids' classrooms or volunteering web design for family and friends.
 
 ## Career Highlights
 
@@ -34,10 +34,9 @@ For a deeper look into her approach to navigating ambiguity, scaling global prod
 
 ## Passion Projects
 
-Outside of her day job, Kala loves building useful things for the community — whether that's coding free creative tools for her kids' classrooms or volunteering web design for family.
 
-- [Power Capital](https://powercapital.cloud) — Volunteer Web Design & Development: Designed, built, and deployed a custom web presence for her husband's fractional CFO practice. Created the website on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated contact form.
-- [Kreation Studio](https://kreationstudio.app/) — Free Enrichment Web Apps: Built a suite of free creative tools for kids at her son's elementary school — starting with Comic Creator — with no ads, no paywalls, and no cookies. Engineered with a browser-first architecture so students can create, save locally on their own device, and export stories safely without logins or tracking.
+- [Power Capital](https://powercapital.cloud) — Volunteer Web Design & Development: Designed, developed and deployed a custom web presence for her husband's fractional CFO practice. Created the website on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated contact form.
+- [Kreation Studio](https://kreationstudio.app/) — Free Enrichment Web Apps: Conceived, built, and launched a suite of free creative tools for kids at her son's elementary school with no ads, no paywalls, and no cookies. Engineered with a browser-first architecture so students can create, save locally on their own device, and export their creations safely without logins or tracking.
 ## Experience
 
 ### Principal Product Manager – Tech, Amazon Fuse
