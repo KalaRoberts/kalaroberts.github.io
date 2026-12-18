@@ -57,7 +57,7 @@ Google Analytics 4 tracks these custom events, each chosen to answer a specific 
 
 ## Accessibility, Performance & Discoverability
 
-- **Accessibility:** semantic landmarks, a single `<h1>`, keyboard-focusable cards with visible focus rings, native `<dialog>` popups that keep focus inside and return it to the card or painting that opened them, `aria-label`s on icon links and modals, descriptive `alt` text (carried into the art popup), and a canvas animation that draws a single static frame when `prefers-reduced-motion` is set and pauses in background tabs
+- **Accessibility:** semantic landmarks, a single `<h1>`, keyboard-focusable cards with visible focus rings, native `<dialog>` popups that close with Esc, move focus into the popup when it opens, and return it to the link or painting that opened it, `aria-label`s on icon links and modals, descriptive `alt` text (carried into the art popup), and a canvas animation that draws a single static frame when `prefers-reduced-motion` is set and pauses in background tabs
 - **Performance:** mobile-first layout, lazy-loaded images, system fonts, and a video that downloads nothing until its modal is opened (`preload="none"`)
 - **Discoverability:** canonical URL, Open Graph and Twitter cards with a custom 1200×630 share image, JSON-LD `ProfilePage` structured data, `sitemap.xml`, `robots.txt`, `llms.txt` summaries for AI tools, and Google Search Console verification
 

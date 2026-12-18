@@ -595,20 +595,7 @@
       color: inherit;
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .project-card:hover { transform: translateY(-3px); border-color: var(--accent); }
-    .project-card:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); border-color: var(--accent); }
-    /* Reel card: button reset + thumbnail with play overlay */
-    button.reel-card {
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-      font: inherit;
-    }
-    button.reel-card:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 2px var(--accent);
-      border-color: var(--accent);
-    }
+    /* Thumbnail banner */
     .reel-thumb {
       position: relative;
       border-radius: 12px;
@@ -619,7 +606,10 @@
     }
     @media (max-width: 600px) { .reel-thumb { height: 130px; } }
     .reel-thumb picture { display: block; width: 100%; height: 100%; }
-    @media (max-width: 600px) { .reel-thumb img.article-banner { object-position: left center; } }
+    /* Article banner: show the whole image at every width (no cropping) */
+    .reel-thumb--fit, .reel-thumb--fit picture { height: auto; }
+    @media (max-width: 600px) { .reel-thumb--fit { height: auto; } }
+    .reel-thumb--fit img.article-banner { height: auto; object-fit: contain; }
     .reel-thumb img {
       display: block;
       width: 100%;
@@ -627,27 +617,6 @@
       object-fit: cover;
       transition: transform 0.25s ease, opacity 0.2s ease;
     }
-    button.reel-card:hover .reel-thumb img { transform: scale(1.03); opacity: 0.9; }
-    .reel-play {
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%, -50%);
-      width: 54px; height: 54px;
-      border-radius: 50%;
-      background: rgba(13,11,8,0.55);
-      border: 2px solid rgba(255,255,255,0.9);
-      backdrop-filter: blur(2px);
-    }
-    .reel-play::before {
-      content: "";
-      position: absolute;
-      top: 50%; left: 54%;
-      transform: translate(-50%, -50%);
-      border-style: solid;
-      border-width: 10px 0 10px 17px;
-      border-color: transparent transparent transparent #fff;
-    }
-    button.reel-card:hover .reel-play { background: var(--accent); border-color: #fff; }
 
     /* Native dialog modal for the reel */
     .reel-dialog {
@@ -691,12 +660,18 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .reel-thumb img, .reel-close { transition: none; }
-      button.reel-card:hover .reel-thumb img { transform: none; }
     }
     .project-card h3 { margin: 0 0 10px; font-size: 1.1rem; }
     .project-card p { margin: 0 0 14px; font-size: 0.96rem; line-height: 1.55; color: var(--fg); }
     .project-card .project-link { color: var(--accent); font-weight: 600; font-size: 0.95rem; }
-    .project-card:hover .project-link { text-decoration: underline; }
+    /* Cards aren't clickable; only their links are */
+    .project-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+    .project-links .project-link { text-decoration: none; }
+    button.project-link { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; font-size: 0.95rem; color: var(--accent); cursor: pointer; text-align: left; }
+    .project-links .project-link:hover,
+    .project-links .project-link:focus-visible { text-decoration: underline; }
+    .project-links .project-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    @media (max-width: 600px) { .project-links { flex-direction: column; } }
 
     /* Recommendations */
     .recs {
@@ -879,16 +854,21 @@ footer {
       <div class="section-head">
         <h2>Passion Projects</h2>
       </div>
-      <a class="project-card" href="https://powercapital.cloud" target="_blank" rel="noopener">
+      <div class="project-card">
         <h3>Power Capital &mdash; Volunteer Web Design &amp; Development</h3>
         <p>Designed, developed and deployed a custom web presence for my husband’s fractional CFO practice. Created the website on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated contact form.</p>
-        <span class="project-link">View live site &rarr;</span>
-      </a>
-      <a class="project-card" href="https://kreationstudio.app/" target="_blank" rel="noopener">
+        <div class="project-links">
+          <a class="project-link" href="https://powercapital.cloud" target="_blank" rel="noopener">View live site &rarr;</a>
+          <a class="project-link" href="https://github.com/KalaRoberts/powercapital-cms" target="_blank" rel="noopener">View source on GitHub &rarr;</a>
+        </div>
+      </div>
+      <div class="project-card">
         <h3>Kreation Studio &mdash; Free Enrichment Web Apps</h3>
         <p>Conceived, built, and launched a suite of free creative tools for kids at my son’s elementary school with no ads, no paywalls, and no cookies. Engineered with a browser-first architecture so students can create, save locally on their own device, and export their creations safely without logins or tracking.</p>
-        <span class="project-link">View live site &rarr;</span>
-      </a>
+        <div class="project-links">
+          <a class="project-link" href="https://kreationstudio.app/" target="_blank" rel="noopener">View live site &rarr;</a>
+        </div>
+      </div>
     </section>
 
     <!-- Experience -->
@@ -1034,8 +1014,8 @@ footer {
       <div class="section-head">
         <h2>Perspectives</h2>
       </div>
-      <a class="project-card" href="https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/" target="_blank" rel="noopener">
-        <div class="reel-thumb">
+      <div class="project-card">
+        <div class="reel-thumb reel-thumb--fit">
           <picture>
             <source media="(max-width: 600px)" srcset="article-banner-mobile.webp" type="image/webp" width="800" height="225" />
             <source media="(max-width: 600px)" srcset="article-banner-mobile.jpg" width="800" height="225" />
@@ -1045,17 +1025,20 @@ footer {
         </div>
         <h3>Writing &amp; Reflections</h3>
         <p>I’ve written about how I’ve scaled at Amazon over the years. For a deeper look into my approach to navigating ambiguity, scaling global products, and driving high-velocity decision-making, read my article.</p>
-        <span class="project-link">Lessons Learned Working at Amazon (LinkedIn) &rarr;</span>
-      </a>
-      <button type="button" class="project-card reel-card">
+        <div class="project-links">
+          <a class="project-link" href="https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/" target="_blank" rel="noopener">Lessons Learned Working at Amazon (LinkedIn) &rarr;</a>
+        </div>
+      </div>
+      <div class="project-card">
         <div class="reel-thumb">
           <img src="leadership-principles-thumb.jpg" alt="Amazon Project Highlights reel — Amazon Leadership Principles" width="1400" height="350" loading="lazy" decoding="async" />
-          <span class="reel-play" aria-hidden="true"></span>
         </div>
         <h3>Amazon Project Highlights</h3>
         <p>I created a highlight reel of publicly released projects I’ve worked on at Amazon — from acquisitions and new country launches to content releases and tools supporting small business growth and AWS partner networks.</p>
-        <span class="project-link">Watch the reel &rarr;</span>
-      </button>
+        <div class="project-links">
+          <button type="button" class="project-link reel-open">Watch the reel &rarr;</button>
+        </div>
+      </div>
     </section>
 
     <!-- Art Gallery -->
@@ -1124,86 +1107,89 @@ footer {
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Highlights reel dialog
-    function openReel() {
-      var d = document.getElementById("reelDialog");
-      if (typeof d.showModal === "function") { d.showModal(); }
-      else { d.setAttribute("open", ""); }   // fallback
-    }
-    function closeReel() {
-      var d = document.getElementById("reelDialog");
-      var v = document.getElementById("reelVideo");
-      if (v) { v.pause(); }
-      if (typeof d.close === "function") { d.close(); }
-      else { d.removeAttribute("open"); }
-    }
+    // Page interactions (kept out of the global scope)
     (function () {
-      var d = document.getElementById("reelDialog");
-      if (!d) return;
-      document.querySelector(".reel-card").addEventListener("click", openReel);
-      d.querySelector(".reel-close").addEventListener("click", closeReel);
-      // Click on the backdrop (outside the video) closes
-      d.addEventListener("click", function (e) {
-        if (e.target === d) closeReel();
-      });
-      // Pause video when closed via Esc
-      d.addEventListener("close", function () {
+      // Highlights reel dialog
+      function openReel() {
+        var d = document.getElementById("reelDialog");
+        if (typeof d.showModal === "function") { d.showModal(); }
+        else { d.setAttribute("open", ""); }   // fallback
+      }
+      function closeReel() {
+        var d = document.getElementById("reelDialog");
         var v = document.getElementById("reelVideo");
-        if (v) v.pause();
-      });
-    })();
+        if (v) { v.pause(); }
+        if (typeof d.close === "function") { d.close(); }
+        else { d.removeAttribute("open"); }
+      }
+      (function () {
+        var d = document.getElementById("reelDialog");
+        if (!d) return;
+        document.querySelector(".reel-open").addEventListener("click", openReel);
+        d.querySelector(".reel-close").addEventListener("click", closeReel);
+        // Click on the backdrop (outside the video) closes
+        d.addEventListener("click", function (e) {
+          if (e.target === d) closeReel();
+        });
+        // Pause video when closed via Esc
+        d.addEventListener("close", function () {
+          var v = document.getElementById("reelVideo");
+          if (v) v.pause();
+        });
+      })();
 
-    // Mobile hamburger nav
-    function toggleNav() {
-      var nav = document.getElementById("siteNav");
-      var btn = document.getElementById("navToggle");
-      var open = nav.classList.toggle("open");
-      btn.classList.toggle("open", open);
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    }
-    function closeNav() {
-      document.getElementById("siteNav").classList.remove("open");
-      var btn = document.getElementById("navToggle");
-      btn.classList.remove("open");
-      btn.setAttribute("aria-expanded", "false");
-    }
-    document.getElementById("navToggle").addEventListener("click", toggleNav);
-    document.getElementById("siteNav").addEventListener("click", closeNav);
+      // Mobile hamburger nav
+      function toggleNav() {
+        var nav = document.getElementById("siteNav");
+        var btn = document.getElementById("navToggle");
+        var open = nav.classList.toggle("open");
+        btn.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      function closeNav() {
+        document.getElementById("siteNav").classList.remove("open");
+        var btn = document.getElementById("navToggle");
+        btn.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+      }
+      document.getElementById("navToggle").addEventListener("click", toggleNav);
+      document.getElementById("siteNav").addEventListener("click", closeNav);
 
-    // Art lightbox (native dialog: focus, Tab and Esc handled by the browser)
-    var artOpener = null;
-    function openArt(el) {
-      var d = document.getElementById("artLightbox");
-      var lb = document.getElementById("lbImg");
-      var thumb = el.querySelector("img");
-      artOpener = el;
-      lb.src = el.getAttribute("data-src");
-      lb.alt = (thumb && thumb.alt) || el.getAttribute("data-title") || "";
-      document.getElementById("lbTitle").textContent = el.getAttribute("data-title");
-      document.getElementById("lbDesc").textContent = el.getAttribute("data-desc");
-      if (typeof d.showModal === "function") { d.showModal(); }
-      else { d.setAttribute("open", ""); }   // fallback
-      document.body.style.overflow = "hidden";
-    }
-    function closeArt() {
-      var d = document.getElementById("artLightbox");
-      if (typeof d.close === "function") { d.close(); }
-      else { d.removeAttribute("open"); onArtClosed(); }
-    }
-    function onArtClosed() {
-      document.body.style.overflow = "";
-      if (artOpener) { artOpener.focus(); artOpener = null; }
-    }
-    (function () {
-      var d = document.getElementById("artLightbox");
-      document.querySelectorAll(".art-piece").forEach(function (btn) {
-        btn.addEventListener("click", function () { openArt(btn); });
-      });
-      d.querySelector(".lightbox-close").addEventListener("click", closeArt);
-      // Click on the dark background (outside the artwork) closes
-      d.addEventListener("click", function (e) { if (e.target === d) closeArt(); });
-      // Runs for every way of closing: button, background click, or Esc
-      d.addEventListener("close", onArtClosed);
+      // Art lightbox (native dialog: focus, Tab and Esc handled by the browser)
+      var artOpener = null;
+      function openArt(el) {
+        var d = document.getElementById("artLightbox");
+        var lb = document.getElementById("lbImg");
+        var thumb = el.querySelector("img");
+        artOpener = el;
+        lb.src = el.getAttribute("data-src");
+        lb.alt = (thumb && thumb.alt) || el.getAttribute("data-title") || "";
+        document.getElementById("lbTitle").textContent = el.getAttribute("data-title");
+        document.getElementById("lbDesc").textContent = el.getAttribute("data-desc");
+        if (typeof d.showModal === "function") { d.showModal(); }
+        else { d.setAttribute("open", ""); }   // fallback
+        document.body.style.overflow = "hidden";
+      }
+      function closeArt() {
+        var d = document.getElementById("artLightbox");
+        if (typeof d.close === "function") { d.close(); }
+        else { d.removeAttribute("open"); onArtClosed(); }
+      }
+      function onArtClosed() {
+        document.body.style.overflow = "";
+        if (artOpener) { artOpener.focus(); artOpener = null; }
+      }
+      (function () {
+        var d = document.getElementById("artLightbox");
+        document.querySelectorAll(".art-piece").forEach(function (btn) {
+          btn.addEventListener("click", function () { openArt(btn); });
+        });
+        d.querySelector(".lightbox-close").addEventListener("click", closeArt);
+        // Click on the dark background (outside the artwork) closes
+        d.addEventListener("click", function (e) { if (e.target === d) closeArt(); });
+        // Runs for every way of closing: button, background click, or Esc
+        d.addEventListener("close", onArtClosed);
+      })();
     })();
   </script>
   <script>
@@ -1323,8 +1309,8 @@ footer {
         if (!el) return;
         if (el.classList.contains("art-piece")) {
           track("art_view", { art_title: el.dataset.title });
-        } else if (el.classList.contains("reel-card")) {
-          track("card_open", { card_name: label(el) });
+        } else if (el.classList.contains("reel-open")) {
+          track("card_open", { card_name: "Amazon Project Highlights" });
         } else if (el.closest("#siteNav")) {
           track("nav_click", { section: el.getAttribute("href") });
         } else if (el.tagName === "A" && el.hostname && el.hostname !== location.hostname) {
