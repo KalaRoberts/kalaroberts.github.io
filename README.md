@@ -82,7 +82,8 @@ index.html                       The entire site: HTML, CSS, and JS inline
 kala-headshot.jpg                Hero headshot
 og-card.jpg                      1200×630 social share card
 kala-highlights-poster.jpg       Poster frame for the video player
-article-banner.jpg               Banner for the Writing & Reflections card
+article-banner.webp / .jpg       Banner for the Writing & Reflections card (WebP with JPEG fallback)
+article-banner-mobile.webp / .jpg  Phone crop of the banner (headline only)
 leadership-principles-thumb.jpg  Thumbnail for the Amazon Project Highlights card
 art-*.jpg                        Art gallery images
 favicon.ico / *.png              Site icons
