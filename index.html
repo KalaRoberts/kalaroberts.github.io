@@ -859,7 +859,7 @@ footer {
         <p>Designed, developed and deployed a custom web presence for my husband’s fractional CFO practice. Created the website on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated contact form.</p>
         <div class="project-links">
           <a class="project-link" href="https://powercapital.cloud" target="_blank" rel="noopener">View live site &rarr;</a>
-          <a class="project-link" href="https://github.com/KalaRoberts/powercapital-cms" target="_blank" rel="noopener">View source on GitHub &rarr;</a>
+          <a class="project-link" href="https://github.com/KalaRoberts/powercapital-cms" target="_blank" rel="noopener">View GitHub repo &rarr;</a>
         </div>
       </div>
       <div class="project-card">
@@ -1030,8 +1030,13 @@ footer {
         </div>
       </div>
       <div class="project-card">
-        <div class="reel-thumb">
-          <img src="leadership-principles-thumb.jpg" alt="Amazon Project Highlights reel — Amazon Leadership Principles" width="1400" height="350" loading="lazy" decoding="async" />
+        <div class="reel-thumb reel-thumb--fit">
+          <picture>
+            <source media="(max-width: 600px)" srcset="leadership-principles-thumb-mobile.webp" type="image/webp" width="800" height="225" />
+            <source media="(max-width: 600px)" srcset="leadership-principles-thumb-mobile.jpg" width="800" height="225" />
+            <source srcset="leadership-principles-thumb.webp" type="image/webp" />
+            <img class="article-banner" src="leadership-principles-thumb.jpg" alt="Amazon Project Highlights reel — Amazon Leadership Principles" width="1400" height="258" loading="lazy" decoding="async" />
+          </picture>
         </div>
         <h3>Amazon Project Highlights</h3>
         <p>I created a highlight reel of publicly released projects I’ve worked on at Amazon — from acquisitions and new country launches to content releases and tools supporting small business growth and AWS partner networks.</p>

@@ -37,7 +37,7 @@ flowchart LR
 
 | Decision | Alternative considered | Why | Trade-off accepted |
 |---|---|---|---|
-| Single-file static site | React/Next.js or a site builder | A one-page site doesn't need a framework; nothing to build, patch, or upgrade, and anyone can audit it in one file | ~25 KB of inline CSS makes the file long; acceptable at this size |
+| Single-file static site | React/Next.js or a site builder | A one-page site doesn't need a framework; nothing to build, patch, or upgrade, and anyone can audit it in one file | ~21 KB of inline CSS makes the file long; acceptable at this size |
 | Native `<dialog>` and `<details>` | A JS modal/accordion library | The video and art popups and the expandable cards get built-in focus handling, Esc to close, and screen-reader behavior with zero runtime JS/CSS frameworks or build dependencies | Fewer animation options |
 | Video on Cloudflare R2 | Keeping the MP4 in the repo, or YouTube | Keeps the deployed site small, and avoids a third-party player, ads, and recommended videos | One more service to manage |
 | Hand-written GA4 events | Google Tag Manager | One small delegated listener covers every interaction, with no extra container to load or configure | New events need a code change |
@@ -57,7 +57,7 @@ Google Analytics 4 tracks these custom events, each chosen to answer a specific 
 
 ## Accessibility, Performance & Discoverability
 
-- **Accessibility:** semantic landmarks, a single `<h1>`, keyboard-focusable cards with visible focus rings, native `<dialog>` popups that close with Esc, move focus into the popup when it opens, and return it to the link or painting that opened it, `aria-label`s on icon links and modals, descriptive `alt` text (carried into the art popup), and a canvas animation that draws a single static frame when `prefers-reduced-motion` is set and pauses in background tabs
+- **Accessibility:** semantic landmarks, a single `<h1>`, keyboard-focusable links and expandable cards with visible focus rings, native `<dialog>` popups that close with Esc, move focus into the popup when it opens, and return it to the link or painting that opened it, `aria-label`s on icon links and modals, descriptive `alt` text (carried into the art popup), and a canvas animation that draws a single static frame when `prefers-reduced-motion` is set and pauses in background tabs
 - **Performance:** mobile-first layout, lazy-loaded images, system fonts, and a video that downloads nothing until its modal is opened (`preload="none"`)
 - **Discoverability:** canonical URL, Open Graph and Twitter cards with a custom 1200×630 share image, JSON-LD `ProfilePage` structured data, `sitemap.xml`, `robots.txt`, `llms.txt` summaries for AI tools, and Google Search Console verification
 
@@ -71,7 +71,7 @@ Mobile and desktop scores from [PageSpeed Insights](https://pagespeed.web.dev/re
 
 ## Known Limitations & What's Next
 
-- **HTML validation:** the `element-permitted-content` rule is turned off. The project cards, art gallery, and Experience cards put block elements inside clickable buttons and expandable summaries. Browsers and screen readers handle this correctly, so I chose not to restructure working, accessible markup just to satisfy a strict rule.
+- **HTML validation:** the `element-permitted-content` rule is turned off. The art gallery and the Experience cards put block elements inside clickable buttons and expandable summaries. Browsers and screen readers handle this correctly, so I chose not to restructure working, accessible markup just to satisfy a strict rule.
 
 ## Repository Structure
 
@@ -82,7 +82,8 @@ og-card.jpg                      1200×630 social share card
 kala-highlights-poster.jpg       Poster frame for the video player
 article-banner.webp / .jpg       Banner for the Writing & Reflections card (WebP with JPEG fallback)
 article-banner-mobile.webp / .jpg  Phone crop of the banner (headline only)
-leadership-principles-thumb.jpg  Thumbnail for the Amazon Project Highlights card
+leadership-principles-thumb.webp / .jpg  Thumbnail for the Amazon Project Highlights card (WebP with JPEG fallback)
+leadership-principles-thumb-mobile.webp / .jpg  Phone crop of the thumbnail
 art-*.jpg                        Art gallery images
 favicon.ico / *.png              Site icons
 sitemap.xml                      Sitemap for search engines

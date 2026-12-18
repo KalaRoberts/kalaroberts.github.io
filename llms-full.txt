@@ -34,9 +34,9 @@ For a deeper look into her approach to navigating ambiguity, scaling global prod
 
 ## Passion Projects
 
-
 - [Power Capital](https://powercapital.cloud) — Volunteer Web Design & Development: Designed, developed and deployed a custom web presence for her husband's fractional CFO practice. Created the website on Astro and TinaCMS, with Cloudflare Workers hosting, live git-backed content editing, a responsive UI, and integrated contact form. Source code: https://github.com/KalaRoberts/powercapital-cms
 - [Kreation Studio](https://kreationstudio.app/) — Free Enrichment Web Apps: Conceived, built, and launched a suite of free creative tools for kids at her son's elementary school with no ads, no paywalls, and no cookies. Engineered with a browser-first architecture so students can create, save locally on their own device, and export their creations safely without logins or tracking.
+
 ## Experience
 
 ### Principal Product Manager – Tech, Amazon Fuse
