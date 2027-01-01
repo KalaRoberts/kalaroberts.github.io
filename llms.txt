@@ -29,13 +29,14 @@ During her 17 years at Amazon, Kala Roberts has driven product and tech strategy
 
 - [Live site](https://kalaroberts.dev/): Kala's portfolio and professional site
 - [LinkedIn](https://www.linkedin.com/in/kalaroberts/): professional profile
+- [Lessons Learned Building with Multiple AI Agents](https://www.linkedin.com/pulse/lessons-learned-building-multiple-ai-agents-kala-roberts-u3pce/): article on LinkedIn
 - [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/): article on LinkedIn
 - [Source code](https://github.com/KalaRoberts/kalaroberts.github.io): the site's public GitHub repository
 
 ## Also includes
 
 - Passion Projects: pro bono web design and development for [Power Capital](https://powercapital.cloud) ([source](https://github.com/KalaRoberts/powercapital-cms)), a fractional CFO practice, and [Kreation Studio](https://kreationstudio.app/), a suite of free, privacy-first creative web apps for kids
-- Perspectives: the article "Lessons Learned Working at Amazon" and an embedded Amazon project highlights reel (video)
+- Perspectives: the articles "Lessons Learned Building with Multiple AI Agents" and "Lessons Learned Working at Amazon", plus an embedded Amazon project highlights reel (video)
 - Hobbies: hiking, sailing, horseback riding, cooking recipes from around the world, and acrylic painting (an interactive art gallery)
 - Recommendations: endorsements from colleagues
 - About this site: designed, built, and deployed by Kala in plain HTML, CSS, and JavaScript (no frameworks or build step), hosted on GitHub Pages

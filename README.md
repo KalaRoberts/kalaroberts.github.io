@@ -6,7 +6,7 @@ My professional portfolio: zero dependencies, zero hosting cost, and accessible 
 
 🔗 **Live site:** https://kalaroberts.dev (the original https://kalaroberts.github.io address redirects here)  
 🔗 **LinkedIn:** [kalaroberts](https://linkedin.com/in/kalaroberts)  
-🔗 **Article:** [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/)
+🔗 **Articles:** [Lessons Learned Building with Multiple AI Agents](https://www.linkedin.com/pulse/lessons-learned-building-multiple-ai-agents-kala-roberts-u3pce/) · [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/)
 
 ## The Problem
 
@@ -80,6 +80,8 @@ index.html                       The entire site: HTML, CSS, and JS inline
 kala-headshot.jpg                Hero headshot
 og-card.jpg                      1200×630 social share card
 kala-highlights-poster.jpg       Poster frame for the video player
+ai-agents-banner.webp / .jpg     Banner for the Building with AI Agents card (WebP with JPEG fallback)
+ai-agents-banner-mobile.webp / .jpg  Phone crop of the AI agents banner (headline only)
 article-banner.webp / .jpg       Banner for the Writing & Reflections card (WebP with JPEG fallback)
 article-banner-mobile.webp / .jpg  Phone crop of the banner (headline only)
 leadership-principles-thumb.webp / .jpg  Thumbnail for the Amazon Project Highlights card (WebP with JPEG fallback)
