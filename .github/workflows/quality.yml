@@ -32,6 +32,7 @@ jobs:
           args: >-
             --no-progress
             --exclude 'linkedin\.com'
+            --exclude 'substack\.com'
             index.html README.md llms.txt llms-full.txt
           fail: true
 
