@@ -25,6 +25,7 @@ I wanted a portfolio site that tells my professional story in one place and that
 flowchart LR
     V[Visitor] --> GP[GitHub Pages<br/>index.html + images]
     GP -->|on demand| R2[Cloudflare R2<br/>highlights video]
+    GP -->|pageviews & vitals| CF[Cloudflare Web Analytics]
     GP -->|custom events| GA[Google Analytics 4]
     C[Search engines &<br/>AI crawlers] --> META[JSON-LD · sitemap.xml<br/>robots.txt · llms.txt]
 ```
@@ -46,7 +47,7 @@ flowchart LR
 
 ## Measuring Success
 
-Google Analytics 4 tracks these custom events, each chosen to answer a specific question:
+Cloudflare Web Analytics tracks cookie-free pageviews, visits, and Core Web Vitals, while Google Analytics 4 tracks these custom events, each chosen to answer a specific question:
 
 | Event | Question it answers |
 |---|---|
