@@ -69,7 +69,7 @@ Cloudflare Web Analytics tracks cookie-free pageviews, visits, and Core Web Vita
 |:---:|:---:|:---:|:---:|:---:|
 | 100 | 100 | 100 | 100 | 3/3 |
 
-Mobile and desktop scores from [PageSpeed Insights](https://pagespeed.web.dev/report?url=https://kalaroberts.dev/), December 17, 2026. Run the test yourself with that link to see current results. Lighthouse also runs on every push through the GitHub Actions quality checks. Agentic Browsing is a newer Google category that checks how well AI agents can read the site, including its `llms.txt`.
+Mobile and desktop scores from [PageSpeed Insights](https://pagespeed.web.dev/report?url=https://kalaroberts.dev/), January 1, 2027. Run the test yourself with that link to see current results. Lighthouse also runs on every push through the GitHub Actions quality checks. Agentic Browsing is a newer Google category that checks how well AI agents can read the site, including its `llms.txt`.
 
 ## Known Limitations & What's Next
 
