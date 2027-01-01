@@ -806,7 +806,7 @@ footer {
           I'm a Principal Technical Product Manager with 17 years of experience. I specialize in delivering products that align customer satisfaction with top-line growth. Throughout my career, I’ve learned that the best outcomes happen when you rally teams around a clear vision, spin up scrappy prototypes to test ideas early, and let real insights guide the investment. Outside of my day job, I love building useful things for the community, whether that’s coding free creative tools for my kids' classrooms or pro bono website development for family and friends.
         </p>
       </div>
-      <img class="hero-photo" src="kala-headshot.jpg" alt="Kala Roberts" width="712" height="964" />
+      <img class="hero-photo" src="kala-headshot.jpg" alt="Kala Roberts" width="712" height="964" fetchpriority="high" />
     </header>
 
     <main>
@@ -1357,8 +1357,16 @@ footer {
       }, true);
     })();
   </script>
-  <!-- Cloudflare Web Analytics -->
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9b64ec9bb7049c080124e2b8bf89cb8"}'></script>
+  <!-- Cloudflare Web Analytics (loaded after page load to stay off the critical path) -->
+  <script>
+    window.addEventListener("load", function () {
+      var s = document.createElement("script");
+      s.type = "module";
+      s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+      s.setAttribute("data-cf-beacon", '{"token": "c9b64ec9bb7049c080124e2b8bf89cb8"}');
+      document.head.appendChild(s);
+    });
+  </script>
   <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
