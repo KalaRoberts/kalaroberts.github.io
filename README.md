@@ -7,6 +7,7 @@ My professional portfolio: zero dependencies, zero hosting cost, and accessible 
 🔗 **Live site:** https://kalaroberts.dev (the original https://kalaroberts.github.io address redirects here)  
 🔗 **LinkedIn:** [kalaroberts](https://linkedin.com/in/kalaroberts)  
 🔗 **Substack:** [@kalaroberts](https://substack.com/@kalaroberts)  
+🔗 **GitHub:** [KalaRoberts](https://github.com/KalaRoberts)  
 🔗 **Articles:** [Lessons Learned Building with Multiple AI Agents](https://www.linkedin.com/pulse/lessons-learned-building-multiple-ai-agents-kala-roberts-u3pce/) · [Lessons Learned Working at Amazon](https://www.linkedin.com/pulse/lessons-learned-working-amazon-14-years-kala-roberts/)
 
 ## The Problem
